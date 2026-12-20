@@ -7,10 +7,10 @@ const projects = [
     live: "work/tande/index.html" },
   { name: "Caloriq", type: "app", kind: "Calorie tracking on your phone", tech: "Expo",
     icon: "img/caloriq.png", tone: "#16181a" },
-  { name: "Corner", type: "app", kind: "Offline training log for boxing and kettlebells", tech: "Expo",
-    icon: "img/corner.png", tone: "#c9c4ba" },
+  { name: "AthletIQ", type: "app", kind: "Offline training log for boxing and kettlebells", tech: "Expo",
+    icon: "img/athletiq.svg", tone: "#000000" },
   { name: "Kilrogg", type: "app", kind: "Minimal streaming: scenes, transitions, multistream", tech: "Electron, TypeScript",
-    tone: "#20261f" },
+    icon: "img/kilrogg.png", shot: "img/kilrogg-main.png", tone: "#14171c" },
 ];
 
 const list = document.querySelector(".looks");
@@ -18,6 +18,7 @@ const pad = n => String(n).padStart(2, "0");
 
 function visual(p) {
   if (p.live) return `<iframe data-width="${p.width || 1200}" src="${p.live}" title="Preview of ${p.name}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>`;
+  if (p.icon && p.shot) return `<img class="icon small" src="${p.icon}" alt="" loading="lazy"><img class="shot" src="${p.shot}" alt="${p.name} main window" loading="lazy">`;
   if (p.image) return `<img class="wide" src="${p.image}" alt="" loading="lazy">`;
   if (p.icon) return `<img class="icon" src="${p.icon}" alt="" loading="lazy">`;
   return `<span class="letter">${p.name.split(" ").slice(0, 2).map(w => w[0]).join("")}</span>`;
@@ -30,7 +31,7 @@ list.innerHTML = projects.map((p, i) => {
   const status = p.live ? "View live ↗" : p.link ? "View on GitHub ↗" : "In the studio";
   return `<li class="look" data-type="${p.type}">
     <${tag} class="card" ${attrs}>
-      <div class="frame${p.live ? " is-live" : ""}" ${p.tone ? `style="background:${p.tone}"` : ""}>${visual(p)}</div>
+      <div class="frame${p.live ? " is-live" : ""}${p.shot ? " stack" : ""}" ${p.tone ? `style="background:${p.tone}"` : ""}>${visual(p)}</div>
       <div class="meta">
         <span class="no">Look ${pad(i + 1)}</span>
         <h3>${p.name}</h3>
