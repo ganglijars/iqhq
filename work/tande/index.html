@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tande.Visuals — Photography Studio & Portfolio</title>
+  <meta name="description"
+    content="Tande.Visuals is a professional photography studio featuring the work of Teodora Radak. Specializing in portraits, landscapes, weddings, and artistic photography.">
+  <meta name="keywords" content="photography, studio, portfolio, portraits, landscapes, wedding photography">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <a href="#" class="logo">
+      <span class="logo-text-accent">Tande</span><span class="logo-dot">.</span><span class="logo-text">Visuals</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#teodora" class="nav-link">Teodora</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#faq-bottom" class="nav-link">FAQ</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-images">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80" alt="" class="bg-img">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80" alt="" class="bg-img">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80" alt="" class="bg-img">
+      <img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?w=800&q=80" alt="" class="bg-img">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="" class="bg-img">
+      <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80" alt="" class="bg-img">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Tande.Visuals Photography</p>
+      <h1 class="hero-title">
+        Your Vision.<br>
+        <span class="hero-title-accent">Our Frame.</span>
+      </h1>
+      <p class="hero-description">
+        Born from a love of light and shadow, Tande.Visuals is a boutique photography studio
+        crafting visual stories that feel timeless. We believe every moment deserves to be
+        captured with intention, emotion, and artistry.
+      </p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-primary">View Our Work</a>
+        <a href="#contact" class="btn btn-outline">Book a Session</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Selected Works</h2>
+      <p class="section-subtitle">A curated collection of our finest captures across various styles and settings.</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="landscape">Landscape</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+      <button class="filter-btn" data-filter="urban">Urban</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 1. Minimal Chair (Portrait) -->
+      <div class="gallery-item" data-category="urban">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80"
+          alt="Minimalist chair in shadows" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Urban</span>
+          <h3 class="gallery-item-title">Silent Space</h3>
+        </div>
+      </div>
+
+      <!-- 2. Dark Architecture (Landscape/Wide) -->
+      <div class="gallery-item" data-category="urban">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80"
+          alt="Dark minimalist architecture" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Urban</span>
+          <h3 class="gallery-item-title">Concrete Shadows</h3>
+        </div>
+      </div>
+
+      <!-- 3. Lowkey Portrait -->
+      <div class="gallery-item" data-category="portrait">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80"
+          alt="Mood portrait in low light" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Portrait</span>
+          <h3 class="gallery-item-title">Hidden Gaze</h3>
+        </div>
+      </div>
+
+      <!-- 4. Deep Sea (Nature/Tall) -->
+      <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?w=800&q=80"
+          alt="Deep ocean waves minimal" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Nature</span>
+          <h3 class="gallery-item-title">Abyssal</h3>
+        </div>
+      </div>
+
+      <!-- 5. Minimal Mountain (Landscape) -->
+      <div class="gallery-item" data-category="landscape">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80"
+          alt="Foggy mountain peak minimal" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Landscape</span>
+          <h3 class="gallery-item-title">Drifting Peaks</h3>
+        </div>
+      </div>
+
+      <!-- 6. Dark Forest (Nature) -->
+      <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=800&q=80" alt="Mist in dark forest"
+          loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Nature</span>
+          <h3 class="gallery-item-title">Shadow Ferns</h3>
+        </div>
+      </div>
+
+      <!-- 7. Minimal Hands (Portrait) -->
+      <div class="gallery-item" data-category="portrait">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
+          alt="Minimalist portrait details" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Portrait</span>
+          <h3 class="gallery-item-title">Duality</h3>
+        </div>
+      </div>
+
+      <!-- 8. Night City (Urban/Wide) -->
+      <div class="gallery-item" data-category="urban">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80"
+          alt="City lights in dark night" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Urban</span>
+          <h3 class="gallery-item-title">Neon Noir</h3>
+        </div>
+      </div>
+
+      <!-- 9. Silent Event (Events) -->
+      <div class="gallery-item" data-category="events">
+        <img src="https://images.unsplash.com/photo-1519225495810-758965fd0aed?w=800&q=80" alt="Minimal event lighting"
+          loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Events</span>
+          <h3 class="gallery-item-title">Solemn Vows</h3>
+        </div>
+      </div>
+
+      <!-- 10. Minimal Leaf (Nature) -->
+      <div class="gallery-item" data-category="nature">
+        <img src="https://images.unsplash.com/photo-1470770841072-bc09da780273?w=800&q=80" alt="Dark leaf macro"
+          loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Nature</span>
+          <h3 class="gallery-item-title">Organic Void</h3>
+        </div>
+      </div>
+
+      <!-- 11. Lowkey Wedding (Events/Tall) -->
+      <div class="gallery-item" data-category="events">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80"
+          alt="Black and white wedding minimal" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Events</span>
+          <h3 class="gallery-item-title">Ghostly Romance</h3>
+        </div>
+      </div>
+
+      <!-- 12. Minimal Dunes (Landscape) -->
+      <div class="gallery-item" data-category="landscape">
+        <img src="https://images.unsplash.com/photo-1473580044384-7ba935f11075?w=800&q=80"
+          alt="Desert dunes minimal shadows" loading="lazy">
+        <div class="gallery-item-overlay">
+          <span class="gallery-item-category">Landscape</span>
+          <h3 class="gallery-item-title">Sand & Silence</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEODORA ===== -->
+  <section class="teodora-section" id="teodora">
+    <div class="teodora-container">
+      <div class="teodora-portrait">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80"
+          alt="Teodora Radak — Photographer">
+        <div class="teodora-portrait-frame"></div>
+      </div>
+      <div class="teodora-content">
+        <p class="section-label">Lead Photographer</p>
+        <h2 class="section-title">Teodora Radak</h2>
+        <p class="teodora-role">Creative Director & Founder of Tande.Visuals</p>
+        <p class="about-text">
+          Teodora Radak is a Serbian-born photographer and visual artist whose work lives
+          at the intersection of documentary storytelling and fine art. With a background in
+          visual communication and a restless creative spirit, she founded Tande.Visuals to
+          build a space where photography goes beyond the surface.
+        </p>
+        <p class="about-text">
+          Her signature style blends moody, cinematic tones with candid intimacy — whether
+          she's capturing a quiet portrait session, the chaos of a wedding dance floor, or
+          the stillness of an empty landscape at dawn. Teodora believes that every great
+          photograph begins with trust between the photographer and the subject.
+        </p>
+        <div class="teodora-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">◈</span>
+            <span>Featured in <em>Vogue Adria</em> & <em>FOTO Magazin</em></span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">◈</span>
+            <span>Sony World Photography Awards — Shortlisted 2024</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">◈</span>
+            <span>8+ years of professional photography experience</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">◈</span>
+            <span>Workshops held in Belgrade, Vienna & Budapest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teodora's Featured Work -->
+    <div class="teodora-work">
+      <h3 class="teodora-work-title">Teodora's Featured Work</h3>
+      <div class="teodora-work-grid">
+        <div class="teodora-work-item">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80"
+            alt="Portrait by Teodora Radak" loading="lazy">
+          <div class="teodora-work-overlay">
+            <span>Whisper Series</span>
+          </div>
+        </div>
+        <div class="teodora-work-item">
+          <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=600&q=80"
+            alt="Portrait by Teodora Radak" loading="lazy">
+          <div class="teodora-work-overlay">
+            <span>Natural Light</span>
+          </div>
+        </div>
+        <div class="teodora-work-item">
+          <img src="https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=600&q=80"
+            alt="Editorial by Teodora Radak" loading="lazy">
+          <div class="teodora-work-overlay">
+            <span>Editorial Mood</span>
+          </div>
+        </div>
+        <div class="teodora-work-item">
+          <img src="https://images.unsplash.com/photo-1520262494112-9fe481d36ec3?w=600&q=80"
+            alt="Landscape by Teodora Radak" loading="lazy">
+          <div class="teodora-work-overlay">
+            <span>Silent Horizons</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section" id="about">
+    <div class="about-container">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=800&q=80" alt="Tande.Visuals studio">
+        <div class="about-image-accent"></div>
+      </div>
+      <div class="about-content">
+        <p class="section-label">The Studio</p>
+        <h2 class="section-title">About<br>Tande.Visuals</h2>
+        <p class="about-text">
+          Tande.Visuals was born from Teodora's belief that photography is more than capturing
+          images — it's about preserving feelings, moments, and stories. What began as a
+          personal passion has evolved into a boutique studio where every photograph carries
+          intentionality and emotion.
+        </p>
+        <p class="about-text">
+          We don't chase trends or perfect poses. Instead, we seek the authentic — the quiet
+          glances, the unguarded laughter, the subtle interplay of light and shadow. Our
+          work is inspired by film photography's timeless quality, blended with a contemporary
+          cinematic sensibility.
+        </p>
+        <p class="about-text">
+          Based in Belgrade, we work with individuals, couples, brands, and publications who
+          value authenticity over perfection. Every session is a collaboration — your story,
+          our lens.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-number" data-target="350">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="8">0</span>
+            <span class="stat-label">Years Active</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="15">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Awards</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services-section" id="services">
+    <div class="section-header">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📸</div>
+        <h3 class="service-title">Portrait Sessions</h3>
+        <p class="service-desc">Professional portrait photography for individuals, families, and corporate headshots in
+          our studio or on location.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏔️</div>
+        <h3 class="service-title">Landscape & Travel</h3>
+        <p class="service-desc">Breathtaking landscape and travel photography, available as fine art prints for your
+          home or office.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💍</div>
+        <h3 class="service-title">Wedding & Events</h3>
+        <p class="service-desc">Capturing your most precious moments with an artistic, documentary-style approach to
+          wedding photography.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3 class="service-title">Creative & Editorial</h3>
+        <p class="service-desc">Fashion, editorial, and creative photography for brands, magazines, and artistic
+          projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INVESTMENT ===== -->
+  <section class="pricing-section" id="investment">
+    <div class="section-header">
+      <p class="section-label">Investment</p>
+      <h2 class="section-title">Pricing & Packages</h2>
+      <p class="section-subtitle">Transparent pricing designed to capture your most meaningful moments.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-title">Portrait Session</h3>
+          <p class="pricing-subtitle">Perfect for individuals, couples & families</p>
+        </div>
+        <div class="pricing-price">€250</div>
+        <ul class="pricing-features">
+          <li>1-hour session</li>
+          <li>1 location</li>
+          <li>20 edited digital images</li>
+          <li>Online gallery</li>
+          <li>Print release</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Book Session</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-header">
+          <h3 class="pricing-title">Wedding Coverage</h3>
+          <p class="pricing-subtitle">Full day documentary coverage</p>
+        </div>
+        <div class="pricing-price">€1,800</div>
+        <ul class="pricing-features">
+          <li>8-hour coverage</li>
+          <li>2 photographers</li>
+          <li>300+ edited digital images</li>
+          <li>Online gallery</li>
+          <li>Highlight slideshow</li>
+          <li>Engagement session included</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-title">Event Coverage</h3>
+          <p class="pricing-subtitle">Corporate events, parties & celebrations</p>
+        </div>
+        <div class="pricing-price">€600</div>
+        <ul class="pricing-features">
+          <li>4-hour coverage</li>
+          <li>Candid documentary style</li>
+          <li>100+ edited digital images</li>
+          <li>Online gallery</li>
+          <li>Quick turnaround (48h)</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION ===== -->
+  <section class="location-section" id="location">
+    <div class="location-container">
+      <div class="location-info">
+        <p class="section-label">Visit Us</p>
+        <h2 class="section-title">Studio Location</h2>
+        <p class="location-address">
+          Tande.Visuals Studio<br>
+          Strahinjica Bana Street 45<br>
+          11000 Belgrade, Serbia
+        </p>
+        <div class="location-details">
+          <p><strong>Studio Hours</strong></p>
+          <p>Monday — Friday: 10:00 — 18:00</p>
+          <p>Saturday: By appointment</p>
+          <p>Sunday: Closed</p>
+        </div>
+        <div class="location-contact">
+          <p><strong>Get in Touch</strong></p>
+          <p>hello@tandevisuals.com</p>
+          <p>+381 63 123 4567</p>
+        </div>
+      </div>
+      <div class="location-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.367539140358!2d20.45808931579448!3d44.78656897909857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a7000fcb5d27d%3A0x5a5c7214c29f1834!2sStrahinji%C4%8Da%20Bana%2045%2C%20Beograd%2011000!5e0!3m2!1sen!2srs!4v1645564723489!5m2!1sen!2srs"
+          width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS CLOUD ===== -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-header">
+      <p class="section-label">Client Love</p>
+      <h2 class="section-title">What People Say</h2>
+      <p class="section-subtitle">Real feedback from clients and creatives across the platforms we love.</p>
+    </div>
+
+    <!-- Scrolling Row 1 — left to right -->
+    <div class="reviews-marquee">
+      <div class="reviews-track" data-direction="left">
+
+        <div class="review-card" data-platform="behance">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+            </svg>
+            Behance
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Teodora has an incredible eye for light. Our wedding photos feel like scenes from a
+            film — emotional, real, and breathtaking. Can't recommend Tande.Visuals enough."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=1" alt="Marija K." class="review-avatar">
+            <div>
+              <span class="review-name">Marija K.</span>
+              <span class="review-role">Wedding Client</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="pinterest">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+            </svg>
+            Pinterest
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Found Tande.Visuals through a pin and immediately fell in love with the aesthetic.
+            Booked a portrait session and the results exceeded every expectation."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=5" alt="Sophie L." class="review-avatar">
+            <div>
+              <span class="review-name">Sophie L.</span>
+              <span class="review-role">Portrait Client</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="tumblr">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.089 9.895 0 10.003 0h3.571v6.114h4.898v3.633h-4.912v7.456c.012 1.004.349 2.385 2.233 2.385h.089c.638-.017 1.497-.209 1.947-.43l1.556 3.41c-.481.677-2.658 1.141-3.667 1.141-.146.025-.37.291-.37.291H14.563z" />
+            </svg>
+            Tumblr
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The moodiness in Teodora's work is unmatched. She captures atmosphere like no one else
+            — every photo tells a story you can feel in your chest."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Anja V." class="review-avatar">
+            <div>
+              <span class="review-name">Anja V.</span>
+              <span class="review-role">Creative Director</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="behance">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+            </svg>
+            Behance
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Collaborated with Teodora on an editorial shoot for our magazine. Professional,
+            creative, and delivered stunning work ahead of schedule."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=15" alt="Nikola D." class="review-avatar">
+            <div>
+              <span class="review-name">Nikola D.</span>
+              <span class="review-role">Editor, FOTO Magazin</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scrolling Row 2 — right to left -->
+    <div class="reviews-marquee">
+      <div class="reviews-track" data-direction="right">
+
+        <div class="review-card" data-platform="pinterest">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+            </svg>
+            Pinterest
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Our brand shoot was pure art. Teodora understood our vision instantly and translated
+            it into images that became our most-pinned content ever. 200k+ saves!"</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=32" alt="Elena M." class="review-avatar">
+            <div>
+              <span class="review-name">Elena M.</span>
+              <span class="review-role">Brand Manager, Aura Co.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="tumblr">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.089 9.895 0 10.003 0h3.571v6.114h4.898v3.633h-4.912v7.456c.012 1.004.349 2.385 2.233 2.385h.089c.638-.017 1.497-.209 1.947-.43l1.556 3.41c-.481.677-2.658 1.141-3.667 1.141-.146.025-.37.291-.37.291H14.563z" />
+            </svg>
+            Tumblr
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Reblogged Teodora's landscape series and it blew up — the way she captures light at
+            golden hour is genuinely otherworldly. Instant follow."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=22" alt="Luka P." class="review-avatar">
+            <div>
+              <span class="review-name">Luka P.</span>
+              <span class="review-role">Photography Blogger</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="behance">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+            </svg>
+            Behance
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"One of the most talented photographers I've worked with. Her Behance portfolio alone
+            convinced me — in person, she's even more impressive. A true visual poet."</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=44" alt="David R." class="review-avatar">
+            <div>
+              <span class="review-name">David R.</span>
+              <span class="review-role">Art Director</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card" data-platform="pinterest">
+          <div class="review-platform-badge">
+            <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path
+                d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+            </svg>
+            Pinterest
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Hired Tande.Visuals for our family portraits and it was the best decision. Teodora
+            made everyone feel so comfortable — even the kids were natural!"</p>
+          <div class="review-author">
+            <img src="https://i.pravatar.cc/80?img=49" alt="Ana S." class="review-avatar">
+            <div>
+              <span class="review-name">Ana S.</span>
+              <span class="review-role">Family Session</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <div class="contact-info">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Let's Create<br>Something Beautiful</h2>
+        <p class="contact-text">
+          Ready to tell your story through photography? Reach out and let's discuss your vision.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-icon">✉</span>
+            <div>
+              <span class="contact-detail-label">Email</span>
+              <a href="mailto:hello@tandevisuals.com">hello@tandevisuals.com</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-icon">☏</span>
+            <div>
+              <span class="contact-detail-label">Phone</span>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-icon">◉</span>
+            <div>
+              <span class="contact-detail-label">Studio</span>
+              <span>123 Art Street, Creative District</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <input type="text" id="name" placeholder=" " required>
+          <label for="name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder=" " required>
+          <label for="email">Your Email</label>
+        </div>
+        <div class="form-group">
+          <select id="service" required>
+            <option value="" disabled selected>Select a Service</option>
+            <option value="portrait">Portrait Session</option>
+            <option value="landscape">Landscape & Travel</option>
+            <option value="wedding">Wedding & Events</option>
+            <option value="creative">Creative & Editorial</option>
+            <option value="other">Other</option>
+          </select>
+          <label for="service">Service Type</label>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="4" placeholder=" " required></textarea>
+          <label for="message">Your Message</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== CLIENTS / SPONSORS ===== -->
+  <section class="clients-section" id="clients">
+    <div class="section-header">
+      <p class="section-label">Featured In</p>
+      <h2 class="section-title">Publications & Collaborations</h2>
+    </div>
+    <div class="clients-grid">
+      <img src="images/logos/vogue.png" alt="Vogue Adria" class="client-logo">
+      <img src="images/logos/jurnal.png" alt="Jurnal" class="client-logo">
+      <img src="images/logos/ckm.png" alt="CKM" class="client-logo">
+      <img src="images/logos/istyle.png" alt="iStyle" class="client-logo">
+      <img src="images/logos/playboy.png" alt="Playboy" class="client-logo">
+    </div>
+  </section>
+
+  <!-- ===== FAQ (Bottom) ===== -->
+  <section class="faq-bottom-section" id="faq-bottom">
+    <div class="section-header">
+      <p class="section-label">Support</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3 class="faq-question">How far in advance should I book?</h3>
+        <p class="faq-answer">For portrait sessions, 1-2 weeks notice is usually sufficient. For weddings, we recommend
+          booking 3-6 months in advance to secure your date, especially during peak season.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">What's included in the package?</h3>
+        <p class="faq-answer">All packages include professionally edited digital images delivered through a private
+          online gallery. You receive full printing rights for personal use.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Do you travel for shoots?</h3>
+        <p class="faq-answer">Absolutely! We're based in Belgrade but available for destination weddings and creative
+          projects worldwide. Travel fees apply for locations outside the city.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">How long until I receive my photos?</h3>
+        <p class="faq-answer">Portrait sessions are delivered within 7 days. Wedding galleries are delivered within 4-6
+          weeks. Rush delivery available upon request.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">What should I wear to my session?</h3>
+        <p class="faq-answer">We recommend solid colors, layered clothing, and avoiding matching outfits with others.
+          We'll send a detailed style guide after booking.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Can we meet before the session?</h3>
+        <p class="faq-answer">Yes! We offer a free virtual consultation to discuss your vision, location options, and
+          any special requests. It's important we connect before your shoot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-text-accent">Tande</span><span class="logo-dot">.</span><span
+            class="logo-text">Visuals</span>
+        </a>
+        <p class="footer-tagline">Your vision. Our frame.</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram">Instagram</a>
+        <a href="#" class="social-link" aria-label="Behance">Behance</a>
+        <a href="#" class="social-link" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Tande.Visuals. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

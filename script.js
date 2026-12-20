@@ -1,0 +1,79 @@
+// Your catalogue. Add, remove or reorder projects here.
+// type: "app" | "web". Give each one a live page, an image, an icon or just a tone.
+const projects = [
+  { name: "Rightcast", type: "app", kind: "Desktop widgets for Windows 11", tech: "Electron",
+    image: "img/rightcast.png", link: "https://github.com/ganglijars/rightcast" },
+  { name: "Tande.Visuals", type: "web", kind: "Photography studio and portfolio", tech: "HTML, CSS, Node",
+    live: "work/tande/index.html" },
+  { name: "Caloriq", type: "app", kind: "Calorie tracking on your phone", tech: "Expo",
+    icon: "img/caloriq.png", tone: "#16181a" },
+  { name: "Corner", type: "app", kind: "Offline training log for boxing and kettlebells", tech: "Expo",
+    icon: "img/corner.png", tone: "#c9c4ba" },
+  { name: "Kilrogg", type: "app", kind: "Minimal streaming: scenes, transitions, multistream", tech: "Electron, TypeScript",
+    tone: "#20261f" },
+];
+
+const list = document.querySelector(".looks");
+const pad = n => String(n).padStart(2, "0");
+
+function visual(p) {
+  if (p.live) return `<iframe data-width="${p.width || 1200}" src="${p.live}" title="Preview of ${p.name}" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>`;
+  if (p.image) return `<img class="wide" src="${p.image}" alt="" loading="lazy">`;
+  if (p.icon) return `<img class="icon" src="${p.icon}" alt="" loading="lazy">`;
+  return `<span class="letter">${p.name.split(" ").slice(0, 2).map(w => w[0]).join("")}</span>`;
+}
+
+list.innerHTML = projects.map((p, i) => {
+  const href = p.live || p.link;
+  const tag = href ? "a" : "div";
+  const attrs = href ? `href="${href}"` : "";
+  const status = p.live ? "View live ↗" : p.link ? "View on GitHub ↗" : "In the studio";
+  return `<li class="look" data-type="${p.type}">
+    <${tag} class="card" ${attrs}>
+      <div class="frame${p.live ? " is-live" : ""}" ${p.tone ? `style="background:${p.tone}"` : ""}>${visual(p)}</div>
+      <div class="meta">
+        <span class="no">Look ${pad(i + 1)}</span>
+        <h3>${p.name}</h3>
+        <p>${p.kind}</p>
+        <span class="tech">${p.tech}</span>
+        <span class="status">${status}</span>
+      </div>
+    </${tag}>
+  </li>`;
+}).join("");
+
+// Live previews render at desktop width, then shrink to fit their frame.
+const fit = new ResizeObserver(entries => entries.forEach(({ target, contentRect }) => {
+  if (!contentRect.width) return;
+  const frame = target.querySelector("iframe");
+  const scale = contentRect.width / frame.dataset.width;
+  frame.style.width = `${frame.dataset.width}px`;
+  frame.style.transform = `scale(${scale})`;
+  frame.style.height = `${contentRect.height / scale}px`;
+}));
+document.querySelectorAll(".is-live").forEach(el => fit.observe(el));
+
+function toggle(selector, apply) {
+  const buttons = document.querySelectorAll(selector);
+  buttons.forEach(button => button.addEventListener("click", () => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", b === button));
+    apply(button.dataset);
+  }));
+}
+toggle("[data-filter]", ({ filter }) => {
+  list.querySelectorAll(".look").forEach(el => { el.hidden = filter !== "all" && el.dataset.type !== filter; });
+});
+toggle("button[data-view]", ({ view }) => { list.dataset.view = view; });
+
+// White / black switch. The choice is remembered; ?theme=dark or ?theme=light also works.
+const themeButton = document.querySelector(".theme");
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "☀ White" : "■ Black";
+}
+setTheme(document.documentElement.dataset.theme);
+themeButton.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("theme", next); } catch {}
+});

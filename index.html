@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IQHQ — Collection 2026</title>
+<meta name="claude:search" content="A portfolio landing page for IQHQ with a catalogue of apps and websites. Visitors filter projects, switch between a grid and an index, and toggle white or black colours. Pixel-art, 16-bit style with a rainy night hero scene.">
+<meta name="description" content="Apps and websites by IQHQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  let theme = new URLSearchParams(location.search).get("theme");
+  try { theme = theme || localStorage.getItem("theme"); } catch {}
+  document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a href="#top" class="mark">IQHQ</a>
+  <nav>
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" type="button"></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow"><span>Collection 2026</span><span>Apps · Web</span></p>
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <h1>IQHQ</h1>
+    </div>
+    <a class="cover" href="https://github.com/ganglijars/rightcast">
+      <img src="img/rightcast.png" alt="Rightcast widgets on a Windows 11 desktop">
+    </a>
+    <div class="cover-note">
+      <p>Cover — <em>Rightcast</em>, desktop widgets for Windows 11</p>
+      <a href="#collection">View the collection ↓</a>
+    </div>
+  </section>
+
+  <section class="statement">
+    <p>Software made <em>quiet</em> and useful. Apps for the desktop and the pocket, and sites with a point of view.</p>
+  </section>
+
+  <section id="collection">
+    <div class="bar">
+      <h2>The Collection</h2>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="app" aria-pressed="false">Apps</button>
+          <button data-filter="web" aria-pressed="false">Web</button>
+        </div>
+        <div class="views" role="group" aria-label="Layout">
+          <button data-view="grid" aria-pressed="true">Lookbook</button>
+          <button data-view="list" aria-pressed="false">Index</button>
+        </div>
+      </div>
+    </div>
+    <ol class="looks" data-view="grid"></ol>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>IQHQ is where I design and build things for screens: desktop tools, mobile apps and websites. I like interfaces that stay out of the way.</p>
+    <dl>
+      <div><dt>Desktop</dt><dd>Electron, JavaScript, TypeScript</dd></div>
+      <div><dt>Mobile</dt><dd>Expo, React Native</dd></div>
+      <div><dt>Web</dt><dd>HTML, CSS, JavaScript, Node</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <p class="eyebrow"><span>Contact</span></p>
+  <a class="big" href="https://github.com/ganglijars">Say hello <span aria-hidden="true">↗</span></a>
+  <div class="foot"><span>© 2026 IQHQ</span><a href="https://github.com/ganglijars">GitHub</a><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
