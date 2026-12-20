@@ -38,9 +38,19 @@ nav a:hover, .foot a:hover, .cover-note a:hover { text-decoration: underline; te
 .stage { position: relative; display: grid; place-items: start center; overflow: hidden; height: clamp(240px, 36vw, 520px); border: 4px solid var(--line); margin-bottom: 16px; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 h1 { position: relative; font-size: 17vw; line-height: 1; white-space: nowrap; padding-top: 3vw; text-shadow: .045em .045em 0 var(--shadow), .09em .09em 0 var(--shadow-far); animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
-.cover { display: block; overflow: hidden; background: #000; border: 4px solid var(--line); }
+.cover { display: block; position: relative; overflow: hidden; background: #000; border: 4px solid var(--line); }
 .cover img { display: block; width: 100%; height: auto; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .cover:hover img { transform: scale(1.02); }
+.cover.slides { aspect-ratio: 16 / 9; }
+.slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .9s ease; }
+.slide.on { opacity: 1; }
+.slide .shot { width: 100%; height: 100%; object-fit: cover; }
+.slide .logo { width: 30%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
+.dots { display: flex; gap: 10px; align-items: center; }
+.dots button { width: 14px; height: 14px; padding: 0; border: 2px solid var(--mute); background: transparent; cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--accent); border-color: var(--accent); }
+.dots button:hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 .cover-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 0; color: var(--mute); }
 .cover-note em, .statement em { font-style: normal; color: var(--accent); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }

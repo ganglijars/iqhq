@@ -45,6 +45,40 @@ list.innerHTML = projects.map((p, i) => {
   </li>`;
 }).join("");
 
+// Cover slideshow: every screenshot and logo in the catalogue, one after another.
+const cover = document.querySelector(".cover");
+const coverNote = document.querySelector(".cover-note p");
+const slides = projects.flatMap(p => [
+  p.image && { ...p, src: p.image, kind2: "shot" },
+  p.shot && { ...p, src: p.shot, kind2: "shot" },
+  p.icon && { ...p, src: p.icon, kind2: "logo" },
+].filter(Boolean));
+if (cover && slides.length > 1) {
+  cover.classList.add("slides");
+  cover.innerHTML = slides.map((s, i) => `<div class="slide${i ? "" : " on"}" style="background:${s.kind2 === "logo" ? s.tone || "#000" : "#000"}">
+    <img class="${s.kind2}" src="${s.src}" alt="${s.name}${s.kind2 === "logo" ? " logo" : ""}" ${i ? "loading=\"lazy\"" : ""}></div>`).join("");
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="Show ${s.name}${s.kind2 === "logo" ? " logo" : ""}"></button>`).join("");
+  coverNote.after(dots);
+  const els = cover.querySelectorAll(".slide");
+  const dotEls = dots.querySelectorAll("button");
+  let now = 0, timer;
+  function show(i) {
+    now = (i + slides.length) % slides.length;
+    els.forEach((el, n) => el.classList.toggle("on", n === now));
+    dotEls.forEach((d, n) => d.setAttribute("aria-current", n === now));
+    const s = slides[now];
+    cover.href = s.link || s.live || "#collection";
+    coverNote.innerHTML = `Cover — <em>${s.name}</em>, ${s.kind.charAt(0).toLowerCase() + s.kind.slice(1)}`;
+  }
+  const play = () => { clearInterval(timer); if (!embedded && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show(now + 1), 4500); };
+  dotEls.forEach((d, i) => d.addEventListener("click", () => { show(i); play(); }));
+  [cover, dots].forEach(el => { el.addEventListener("mouseenter", () => clearInterval(timer)); el.addEventListener("mouseleave", play); el.addEventListener("focusin", () => clearInterval(timer)); el.addEventListener("focusout", play); });
+  show(0);
+  play();
+}
+
 // Live previews render at desktop width, then shrink to fit their frame.
 const fit = new ResizeObserver(entries => entries.forEach(({ target, contentRect }) => {
   if (!contentRect.width) return;
